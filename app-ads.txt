@@ -1,0 +1,2 @@
+# app-ads.txt für «Bisch en Eidgnoss?»
+google.com, pub-3891982685718151, DIRECT, f08c47fec0942fa0

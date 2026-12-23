@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bisch en Eidgnoss? – Duell</title>
+<meta name="description" content="Quiz und Partyspiel uf Schwiizerdütsch. Spiel es Duell gäge dini Fründe.">
+<meta name="robots" content="noindex">
+<!-- Vorschau in WhatsApp und Co.: die lesen kein JavaScript, darum ohne Namen. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ich fordere dich use!">
+<meta property="og:description" content="Spiel es Duell gäge mich bi «Bisch en Eidgnoss?», em Quiz und Partyspiel uf Schwiizerdütsch.">
+<meta property="og:image" content="https://eidgnoss.ch/eidgnoss/duell-vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { --rot: #DA291C; --nacht: #1B1F3B; --gelb: #FFD23F; --wiss: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 600 18px/1.4 "Trebuchet MS", system-ui, sans-serif; color: var(--nacht);
+    background: linear-gradient(#8fd3ff, #dff3ff 60%); display: grid; place-items: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 420px; background: var(--wiss); border-radius: 28px; padding: 28px 22px 24px; box-shadow: 0 8px 0 #c3cde3; text-align: center; }
+  img { width: 84px; height: 84px; }
+  h1 { margin: 12px 0 6px; font-size: 28px; line-height: 1.15; }
+  p { margin: 0 0 18px; }
+  a.knopf { display: block; margin: 12px 0 0; padding: 16px; border-radius: 18px; font-size: 20px; text-decoration: none; }
+  .app { background: var(--rot); color: var(--wiss); box-shadow: 0 6px 0 #A51C12; }
+  .store { background: #EEF2FA; color: var(--nacht); box-shadow: 0 6px 0 #c3cde3; }
+  small { display: block; margin-top: 20px; color: #5b6380; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.svg" alt="">
+  <h1 id="titel">Bisch en Eidgnoss?</h1>
+  <p id="text">Quiz und Partyspiel uf Schwiizerdütsch. Spiel es Duell gäge dini Fründe.</p>
+  <a class="knopf app" id="app" href="eidgnoss://duell">In de App öffne</a>
+  <a class="knopf store" id="ios" href="https://apps.apple.com/ch/app/bisch-en-eidgnoss/id6846053520">Gratis lade im App Store</a>
+  <a class="knopf store" id="android" href="https://play.google.com/store/apps/details?id=ch.saschawyss.eidgnoss">Gratis lade bi Google Play</a>
+  <small>No kei App? Zerscht lade, dänn nomal uf de Link tippe.</small>
+</main>
+<script>
+  // Gleiche Regeln wie lisIiladig in src/lib/iiladig.ts. Nur geprüfte Werte kommen in den Text und in den Link.
+  const q = new URLSearchParams(location.search)
+  const f = /^[A-Za-z0-9_]{3,15}$/.test(q.get('f') || '') ? q.get('f') : ''
+  const s = /^[a-z]{2,12}$/.test(q.get('s') || '') ? q.get('s') : ''
+  const suche = f ? `?f=${f}${s ? `&s=${s}` : ''}` : ''
+  if (f) {
+    document.getElementById('titel').textContent = `${f} fordert dich use!`
+    document.getElementById('text').textContent = 'Spiel es Duell gäge ' + f + ' bi «Bisch en Eidgnoss?», em Quiz und Partyspiel uf Schwiizerdütsch.'
+  }
+  const ua = navigator.userAgent
+  const android = /Android/i.test(ua)
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const app = document.getElementById('app')
+  // Android: Chrome öffnet die App, oder ohne App direkt Google Play.
+  app.href = android
+    ? `intent://duell${suche}#Intent;scheme=eidgnoss;package=ch.saschawyss.eidgnoss;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=ch.saschawyss.eidgnoss')};end`
+    : `eidgnoss://duell${suche}`
+  // Nur den passenden Store zeigen. Am Computer beide.
+  if (android) document.getElementById('ios').remove()
+  if (ios) document.getElementById('android').remove()
+  // Android gleich versuchen (fällt sonst auf Google Play zurück). iPhone nicht: Safari meldet ohne App «Adresse ungültig».
+  if (android) location.href = app.href
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bisch en Eidgnoss? – Bewerte</title>
+<meta name="description" content="Häsch «Bisch en Eidgnoss?» gspillt? Bewert d App ehrlich im App Store.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Häsch «Bisch en Eidgnoss?» gspillt?">
+<meta property="og:description" content="Säg eus ehrlich, wie s dir gfallt. Es gaht 1 Minute im App Store.">
+<meta property="og:image" content="https://eidgnoss.ch/eidgnoss/bewerte-vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { --rot: #DA291C; --nacht: #1B1F3B; --wiss: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 600 18px/1.4 "Trebuchet MS", system-ui, sans-serif; color: var(--nacht);
+    background: linear-gradient(#8fd3ff, #dff3ff 60%); display: grid; place-items: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 420px; background: var(--wiss); border-radius: 28px; padding: 28px 22px 24px; box-shadow: 0 8px 0 #c3cde3; text-align: center; }
+  img { width: 84px; height: 84px; }
+  .sterne { color: #FFB800; font-size: 34px; letter-spacing: 4px; margin-top: 8px; }
+  h1 { margin: 4px 0 6px; font-size: 28px; line-height: 1.15; }
+  p { margin: 0 0 18px; }
+  a.knopf { display: block; margin: 12px 0 0; padding: 16px; border-radius: 18px; font-size: 20px; text-decoration: none; }
+  .haupt { background: var(--rot); color: var(--wiss); box-shadow: 0 6px 0 #A51C12; }
+  .store { background: #EEF2FA; color: var(--nacht); box-shadow: 0 6px 0 #c3cde3; }
+  small { display: block; margin-top: 20px; color: #5b6380; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.svg" alt="">
+  <div class="sterne" aria-hidden="true">☆☆☆☆☆</div>
+  <h1>Häsch d App gspillt?</h1>
+  <p>Säg eus ehrlich, wie dir «Bisch en Eidgnoss?» gfallt. Dini Bewertig im App Store gaht nur 1 Minute und hilft eus riesig.</p>
+  <a class="knopf haupt" id="ios" href="https://apps.apple.com/ch/app/bisch-en-eidgnoss/id6846053520?action=write-review">Im App Store bewerte</a>
+  <!-- Google Play erst, wenn die App dort öffentlich ist. -->
+  <p id="android" hidden>Für Android chunnt d App bald. Bis dänn chasch si uf em iPhone bewerte.</p>
+  <small>Merci viilmal! Schriib eifach i dini Bewertig, was dir gfallt und was mir besser chönd mache.</small>
+</main>
+<script>
+  // Android: Hinweis, dass die App dort bald kommt.
+  const ua = navigator.userAgent
+  const android = /Android/i.test(ua)
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  if (android) document.getElementById('android').hidden = false
+</script>
+</body>
+</html>
