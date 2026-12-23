@@ -14,7 +14,7 @@ Alle Aufnahmen stammen von Wikimedia Commons oder Freesound und sind dort als CC
 | g-7.mp3 | En Elefant | Elephant voice - trumpeting.ogg | https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg | CC0 | தகவலுழவன் |
 | g-8.mp3 | Es Huen, wo gaggeret | Hen announcing shes lain an egg.ogg | https://commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg | Public domain | alys |
 | g-9.mp3 | E Tuube | Dove cooing.ogg | https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg | Public domain | mary905 |
-| g-10.mp3 | En Hirsch, wo röhrt | American Elk Bugling.ogg | https://commons.wikimedia.org/wiki/File:American_Elk_Bugling.ogg | Public domain | Jim Pisarowicz |
+| g-10.mp3 | En Hirsch us Amerika | American Elk Bugling.ogg | https://commons.wikimedia.org/wiki/File:American_Elk_Bugling.ogg | Public domain | Jim Pisarowicz |
 | g-11.mp3 | En Wal | Atlantic minke whale call.ogg | https://commons.wikimedia.org/wiki/File:Atlantic_minke_whale_call.ogg | Public domain | NOAA |
 | g-12.mp3 | En Adler | Bald Eagle Yellowstone National Park.ogg | https://commons.wikimedia.org/wiki/File:Bald_Eagle_Yellowstone_National_Park.ogg | Public domain | National Park Service |
 | g-13.mp3 | E Amsle, wo singt | Common blackbird singing denoised.flac | https://commons.wikimedia.org/wiki/File:Common_blackbird_singing_denoised.flac | CC0 | tinga |

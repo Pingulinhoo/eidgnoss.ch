@@ -27,6 +27,7 @@
   a.knopf { display: block; margin: 12px 0 0; padding: 16px; border-radius: 18px; font-size: 20px; text-decoration: none; }
   .app { background: var(--rot); color: var(--wiss); box-shadow: 0 6px 0 #A51C12; }
   .store { background: #EEF2FA; color: var(--nacht); box-shadow: 0 6px 0 #c3cde3; }
+  .bald { margin: 24px 0 0; font-size: 17px; }
   small { display: block; margin-top: 20px; color: #5b6380; font-size: 15px; }
 </style>
 </head>
@@ -37,15 +38,17 @@
   <p id="text">Quiz und Partyspiel uf Schwiizerdütsch. Spiel es Duell gäge dini Fründe.</p>
   <a class="knopf app" id="app" href="eidgnoss://duell">In de App öffne</a>
   <a class="knopf store" id="ios" href="https://apps.apple.com/ch/app/bisch-en-eidgnoss/id6846053520">Gratis lade im App Store</a>
-  <a class="knopf store" id="android" href="https://play.google.com/store/apps/details?id=ch.saschawyss.eidgnoss">Gratis lade bi Google Play</a>
-  <small>No kei App? Zerscht lade, dänn nomal uf de Link tippe.</small>
+  <p class="bald" id="android">Für Android chunnt d App bald.</p>
+  <small id="hinweis">No kei App? Zerscht lade, dänn nomal uf de Link tippe.</small>
 </main>
 <script>
   // Gleiche Regeln wie lisIiladig in src/lib/iiladig.ts. Nur geprüfte Werte kommen in den Text und in den Link.
   const q = new URLSearchParams(location.search)
   const f = /^[A-Za-z0-9_]{3,15}$/.test(q.get('f') || '') ? q.get('f') : ''
   const s = /^[a-z]{2,12}$/.test(q.get('s') || '') ? q.get('s') : ''
-  const suche = f ? `?f=${f}${s ? `&s=${s}` : ''}` : ''
+  const k = /^[a-z]{2,12}(\.[a-z]{2,12}){1,7}$/.test(q.get('k') || '') ? q.get('k') : ''
+  // z macht jeden Tipp einmalig: Die App merkt sich erledigte Adressen, eine zweite Einladung vom gleichen Freund ginge sonst unter.
+  const suche = () => (f ? `?f=${f}${s ? `&s=${s}` : ''}${k ? `&k=${k}` : ''}&z=${Date.now()}` : '')
   if (f) {
     document.getElementById('titel').textContent = `${f} fordert dich use!`
     document.getElementById('text').textContent = 'Spiel es Duell gäge ' + f + ' bi «Bisch en Eidgnoss?», em Quiz und Partyspiel uf Schwiizerdütsch.'
@@ -54,14 +57,26 @@
   const android = /Android/i.test(ua)
   const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   const app = document.getElementById('app')
-  // Android: Chrome öffnet die App, oder ohne App direkt Google Play.
-  app.href = android
-    ? `intent://duell${suche}#Intent;scheme=eidgnoss;package=ch.saschawyss.eidgnoss;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=ch.saschawyss.eidgnoss')};end`
-    : `eidgnoss://duell${suche}`
+  // Android: Chrome öffnet die App, oder ohne App die Download-Seite. Google Play erst, wenn die App dort öffentlich ist.
+  const ziel = () => android
+    ? `intent://duell${suche()}#Intent;scheme=eidgnoss;package=ch.saschawyss.eidgnoss;S.browser_fallback_url=${encodeURIComponent('https://eidgnoss.ch/')};end`
+    : `eidgnoss://duell${suche()}`
+  app.href = ziel()
+  app.addEventListener('click', () => { app.href = ziel() })
   // Nur den passenden Store zeigen. Am Computer beide.
   if (android) document.getElementById('ios').remove()
   if (ios) document.getElementById('android').remove()
-  // Android gleich versuchen (fällt sonst auf Google Play zurück). iPhone nicht: Safari meldet ohne App «Adresse ungültig».
+  // Wer das Handy weder auf Deutsch noch Mundart hat, liest Englisch.
+  if (!/^(de|gsw)/i.test(navigator.language || 'de')) {
+    const setz = (id, x) => { const e = document.getElementById(id); if (e) e.textContent = x }
+    setz('titel', f ? `${f} challenges you!` : 'Bisch en Eidgnoss?')
+    setz('text', f ? `Play a duel against ${f} in “Bisch en Eidgnoss?”, a quiz and party game about Switzerland.` : 'Quiz and party game about Switzerland. Play a duel against your friends.')
+    setz('app', 'Open in the app')
+    setz('ios', 'Free on the App Store')
+    setz('android', 'The Android app is coming soon.')
+    setz('hinweis', 'No app yet? Download it first, then tap the link again.')
+  }
+  // Android gleich versuchen (fällt sonst auf die Download-Seite zurück). iPhone nicht: Safari meldet ohne App «Adresse ungültig».
   if (android) location.href = app.href
 </script>
 </body>
