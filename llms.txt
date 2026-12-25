@@ -1,0 +1,25 @@
+# Bisch en Eidgnoss?
+
+> Schweizer Quiz- und Partyspiel-App auf Mundart (Schweizerdeutsch), gratis fürs iPhone. Über 10'000 Quizfragen, Schweizer Jass, Tschau Sepp, Eile mit Weile, Schweizer Schach, über 3000 Partykarten und Online-Duelle gegen Freunde oder Zufallsgegner.
+
+- App Store: https://apps.apple.com/ch/app/bisch-en-eidgnoss/id6846053520
+- Preis: gratis mit Werbung, Werbung entfernen per einmaligem Kauf, kein Abo. Zwei Bonus-Pakete per Werbevideo für 24 Stunden frei
+- Plattform: iPhone (iOS 15 oder neuer). Android (Google Play) in Vorbereitung.
+- Sprachen: Bedienung und Quizfragen auf Mundart, Hochdeutsch oder Englisch
+- Altersfreigabe: 12+ (App Store), gedacht ab 13 Jahren
+- Entwickler: Sascha Wyss, Abtwil SG, Schweiz. Kontakt: supportbischeneidgenoss@gmail.com
+
+## Inhalt
+
+- Quiz: Schweizer Quiz (über 2300 Fragen in sechs Themen), Fussball-Quiz (über 2700 Fragen), Kennzeichen-Quiz (alle 26 Kantone), Welt-Quiz, Schul-Quiz, Dialekte (1200 Sätze aus acht Regionen), Töne raten (120 Geräusche)
+- Jeden Tag neu: Tagesquiz mit Schätzfrage, «Die 7 vom Tag», «Der Blitz»
+- Bünzli-Duell: online gegen Freunde oder Zufallsgegner, mit Rangliste, Freundesliste und Chat
+- Kartenspiele mit Jasskarten: Schweizer Jass (Schieber), Tschau Sepp
+- Weitere Spiele: Eile mit Weile, Schweizer Schach mit Tell und Heidi, Stadt Land Fluss, Kreuzworträtsel, Paare finden, Tell-Schuss, Alpaufzug
+- Partyspiele mit über 3000 Karten: Wer würd am ehnschte, Ich ha no nie, Wahrheit oder Pflicht, Würdsch lieber
+
+## Seiten
+
+- [Startseite](https://eidgnoss.ch/): Überblick und Download
+- [Datenschutz](https://eidgnoss.ch/eidgnoss/privacy.html)
+- [Nutzungsbedingungen](https://eidgnoss.ch/eidgnoss/nutzungsbedingungen.html)
